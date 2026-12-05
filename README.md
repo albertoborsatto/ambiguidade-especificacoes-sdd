@@ -123,8 +123,9 @@ A coleta foi feita em 7 e 8 de novembro de 2026.
 
 - O provedor de cada modelo foi fixado, sem redirecionamento para outro em caso
   de falha (`allow_fallbacks: false`).
-- Temperatura 1,0 em todas as etapas, exceto 0,2 na implementação. `top_p` e
-  semente não foram definidos (valem os padrões do provedor).
+- Temperatura 1,0 em todas as etapas, exceto 0,2 na implementação. `top_p` não
+  foi enviado nas chamadas (vale o padrão do OpenRouter, 1,0), e nenhuma
+  semente foi definida.
 - Tempo limite de 120 s por chamada e de 60 s para os testes de cada
   implementação, executados num processo à parte com `PYTHONHASHSEED=0`.
 - Ambiente: Python 3.13; versões das bibliotecas em `requirements.txt`.
