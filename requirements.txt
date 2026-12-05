@@ -1,0 +1,34 @@
+# Versões do ambiente da coleta (Python 3.13).
+
+# Chamadas aos modelos e medida de ambiguidade
+langchain_core==1.5.3
+langchain_openai==1.4.2
+openai==2.53.0
+pydantic==2.13.4
+python-dotenv==1.2.2
+sentence_transformers==5.6.0
+transformers==5.13.1
+torch==2.13.0
+numpy==2.5.1
+
+# Análise
+pandas==3.0.5
+scipy==1.18.0
+matplotlib==3.11.2
+
+# Bibliotecas que as classes do ClassEval e seus testes importam (instaladas no
+# ambiente em que as implementações foram testadas)
+beautifulsoup4==4.15.0
+func_timeout==4.3.5
+gensim==4.4.0
+netifaces-plus==0.12.5
+nltk==3.10.2
+openpyxl==3.1.5
+Pillow==12.3.0
+protobuf==7.35.1
+PyJWT==2.15.1
+PyPDF2==3.0.1
+python-docx==1.2.0
+reportlab==5.0.0
+setuptools==83.0.0
+tqdm==4.68.2
