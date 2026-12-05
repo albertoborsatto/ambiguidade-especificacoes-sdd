@@ -1,26 +1,36 @@
 # Ambiguidade em especificações geradas por LLMs e o sucesso da implementação
 
-Código e dados do Trabalho de Conclusão de Curso *Ambiguidade em Especificações
-de Software Geradas por LLMs e o Sucesso da Implementação: Uma Análise Baseada
-em Dispersão de Embeddings* (Alberto Vargas Borsatto, Ciência da Computação,
-UFRGS, 2026; orientador: Prof. Dennis Giovani Balreira).
+Código e dados do Trabalho de Conclusão de Curso:
+
+- **Título:** *Ambiguidade em Especificações de Software Geradas por LLMs e o
+  Sucesso da Implementação: Uma Análise Baseada em Dispersão de Embeddings*
+- **Autor:** Alberto Vargas Borsatto
+- **Orientador:** Prof. Dennis Giovani Balreira
+- **Curso:** Ciência da Computação, UFRGS, 2026
+
+## Como o experimento funciona
 
 O experimento simula, de forma simplificada, um fluxo de desenvolvimento
 orientado por especificações (SDD) sobre as 100 classes do
-[ClassEval](https://github.com/FudanSELab/ClassEval). Para cada classe, um
-modelo escritor produz um pedido, uma especificação e uma versão refinada dela,
-com decisões explícitas para os pontos em aberto. Um modelo fixo relê cada
-especificação 20 vezes (a ambiguidade é estimada pela dispersão das releituras)
-e a implementa 5 vezes (o sucesso é a proporção de testes do ClassEval
-aprovados).
+[ClassEval](https://github.com/FudanSELab/ClassEval). Para cada classe:
+
+1. Um **modelo escritor** produz um pedido e uma especificação.
+2. O escritor lista os pontos que a especificação deixa em aberto e decide cada
+   um. As decisões são anexadas à especificação, formando a versão **refinada**.
+3. Um **modelo fixo** relê cada especificação 20 vezes. A **ambiguidade** é
+   estimada pela dispersão das releituras.
+4. O modelo fixo implementa cada especificação 5 vezes. O **sucesso** é a
+   proporção de testes do ClassEval aprovados.
+
+## Sobre esta versão do código
 
 Este repositório traz uma versão organizada do código usado na coleta, sem as
 configurações de experimentos preliminares e os registros internos. Os prompts,
 os modelos, os parâmetros das chamadas e a execução dos testes são os mesmos:
 os prompts gerados pelas duas versões foram comparados nas 100 classes, sem
-diferenças, e os testes de implementações gravadas foram executados de novo, com
-os mesmos resultados. Os dados em `dados/` são os da coleta original, com os
-campos renomeados.
+diferenças, e os testes de implementações gravadas foram executados de novo,
+com os mesmos resultados. Os dados em `dados/` são os da coleta original, com
+os campos renomeados.
 
 ## Conteúdo
 
