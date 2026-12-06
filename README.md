@@ -48,6 +48,7 @@ sdd_pipeline/       código do experimento
     implementacao.py    Seções 4.2.4 e 4.3.2 (implementação e execução dos testes)
     ambiguidade.py      Seção 4.3.1 (releituras e dispersão)
 main.py             executa o experimento para um escritor
+releituras_temperatura.py  refaz só as releituras com outra temperatura (QP1)
 ```
 
 ## Dados
@@ -82,14 +83,18 @@ original.
 python -m venv venv
 venv/Scripts/activate         # Windows; no Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
-python analise/resultados.py           # Tabelas 5.1 a 5.4 e verificações da Seção 5.5
-python analise/figuras.py              # Figuras 5.1 a 5.3, em analise/figuras/
-python analise/estabilidade_metades.py # estabilidade da medida por metades
+python analise/resultados.py            # Tabelas 5.1 a 5.4 e verificações da Seção 5.5
+python analise/figuras.py               # Figuras 5.1 a 5.3, em analise/figuras/
+python analise/estabilidade_metades.py  # estabilidade da medida por metades (Seção 5.5.1)
+python analise/sobreposicao_exemplos.py # exemplos do esqueleto repetidos nos testes (Seção 4.1)
+python releituras_temperatura.py analisar --temperatura 0.7  # QP1 com releituras a 0,7
 ```
 
-O último script recalcula os embeddings das releituras com o modelo
-`rufimelo/bert-large-portuguese-cased-sts` e confere que eles reproduzem a
-ambiguidade gravada antes de analisar.
+`estabilidade_metades.py` e `releituras_temperatura.py analisar` recalculam os
+embeddings das releituras com o modelo `rufimelo/bert-large-portuguese-cased-sts`
+(guardados em `analise/cache/`); o primeiro confere antes que eles reproduzem a
+ambiguidade gravada. `sobreposicao_exemplos.py` precisa do ClassEval (ver
+abaixo).
 
 ## Executar o experimento
 
@@ -108,6 +113,22 @@ O resultado vai para `resultados/<escritor>.json`, no mesmo formato de `dados/`.
 O progresso é gravado a cada etapa, e rodar o mesmo comando retoma de onde
 parou. Use `--n-classes 3` para um teste rápido e `--sem-regra-exemplos` para
 a execução da Seção 5.5.3.
+
+### Releituras com outra temperatura
+
+Para verificar se a variação aleatória das releituras esconde uma relação entre
+ambiguidade e sucesso, `releituras_temperatura.py` relê a especificação gerada
+de cada classe 20 vezes com outra temperatura (mesmo modelo fixo e mesmo
+prompt) e refaz a QP1. O sucesso não muda, porque as implementações dependem só
+da especificação:
+
+```bash
+python releituras_temperatura.py coletar --escritor gpt-4o-mini --temperatura 0.7
+python releituras_temperatura.py analisar --temperatura 0.7
+```
+
+As releituras vão para `dados/temperatura-<t>/<escritor>.json`, e a coleta
+retoma de onde parou.
 
 ## Configuração da coleta
 

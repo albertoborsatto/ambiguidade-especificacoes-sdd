@@ -72,6 +72,21 @@ def main() -> None:
     with pd.option_context("display.float_format", "{:.3f}".format):
         print(pd.DataFrame(linhas).to_string(index=False))
 
+    secao("Seção 5.5.1: a queda da ambiguidade vem só do texto a mais?")
+    print("Tamanho × ambiguidade, nas especificações geradas (100 por escritor):")
+    for nome, df in dados.items():
+        print(f"  {ESCRITORES[nome]:<20} {spearman(df['tamanho_gerada'], df['ambiguidade_gerada'])}")
+    print("Texto acrescentado × variação da ambiguidade (refinada − gerada), nas classes da QP2;\n"
+          "negativo indicaria que mais texto dá queda maior:")
+    for nome, df in dados.items():
+        par = df[~df["fora_qp2"]]
+        variacao = par["ambiguidade_refinada"] - par["ambiguidade_gerada"]
+        absoluto = par["tamanho_refinada"] - par["tamanho_gerada"]
+        relativo = absoluto / par["tamanho_gerada"]
+        print(f"  {ESCRITORES[nome]:<20} caracteres: {spearman(absoluto, variacao)}; "
+              f"em %: {spearman(relativo, variacao)}; acréscimo médio {absoluto.mean():.0f} "
+              f"caracteres ({relativo.mean():.1%})")
+
     secao("Seção 5.5.2: QP1 sem as especificações com sucesso 1,0")
     for nome, df in dados.items():
         resto = df[df["sucesso_gerada"] < 1]
