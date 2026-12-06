@@ -57,7 +57,8 @@ Cada arquivo em `dados/` é uma lista com as 100 classes do ClassEval, na ordem
 do conjunto de dados. Os quatro escritores são `qwen-coder-32b`, `deepseek-v3`,
 `gpt-4o-mini` e `gpt-4o`. O arquivo `gpt-4o-mini-sem-regra-exemplos.json` é a
 execução da Seção 5.5.3, sem a instrução de não copiar exemplos numéricos para a
-especificação.
+especificação. A pasta `dados/temperatura-0.7/` traz as 20 releituras da
+especificação gerada feitas a 0,7 (ver "Releituras com outra temperatura").
 
 | Campo | Conteúdo |
 |---|---|
