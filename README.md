@@ -80,8 +80,11 @@ original.
 
 ## Refazer a análise (sem chamar modelos)
 
+É preciso o Python 3.13 (as versões de `requirements.txt` não instalam no
+3.14: o `gensim` 4.4.0 não tem pacote para ele).
+
 ```bash
-python -m venv venv
+python -m venv venv           # Python 3.13; no Windows, se houver outra versão: py -3.13 -m venv venv
 venv/Scripts/activate         # Windows; no Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 python analise/resultados.py            # Tabelas 5.1 a 5.4 e verificações da Seção 5.5
@@ -106,7 +109,7 @@ versão usada na coleta:
 git clone https://github.com/FudanSELab/ClassEval
 git -C ClassEval checkout eaeac44d0d5dcd8a95feec50726d66fedc73a98f
 cp .env.exemplo .env          # e preencha OPENROUTER_API_KEY
-python -c "import nltk; [nltk.download(r) for r in ('punkt', 'wordnet', 'averaged_perceptron_tagger')]"
+python -c "import nltk; [nltk.download(r) for r in ('punkt', 'punkt_tab', 'wordnet', 'averaged_perceptron_tagger', 'averaged_perceptron_tagger_eng')]"
 python main.py --escritor gpt-4o-mini
 ```
 
