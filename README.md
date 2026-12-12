@@ -3,7 +3,7 @@
 Código e dados do Trabalho de Conclusão de Curso:
 
 - **Título:** *Ambiguidade em Especificações de Software Geradas por LLMs e o
-  Sucesso da Implementação: Uma Análise Baseada em Dispersão de Embeddings*
+  Sucesso da Implementação: Um Estudo no Contexto do Spec-Driven Development*
 - **Autor:** Alberto Vargas Borsatto
 - **Orientador:** Prof. Dennis Giovani Balreira
 - **Curso:** Ciência da Computação, UFRGS, 2026
